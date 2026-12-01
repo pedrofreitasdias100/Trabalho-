@@ -27,7 +27,7 @@ if (ROOT / '.env').exists():
             key, value = line.split('=', 1)
             ENV[key.strip()] = value.strip().strip('"').strip("'")
 ENV.update(os.environ)
-BASE = ENV.get('GATEWAY_URL', 'http://localhost:8080').rstrip('/')
+BASE = ENV.get('GATEWAY_URL', 'http://127.0.0.1:8080').rstrip('/')
 CHECKS = []
 RUN = secrets.token_hex(5)
 
@@ -83,7 +83,7 @@ def run():
                 'AUDITORIA-SERVICE', 'RELATORIO-SERVICE', 'COLABORADORES-SERVICE'}
     while True:
         try:
-            req = urllib.request.Request(ENV.get('EUREKA_URL', 'http://localhost:8761') + '/eureka/apps',
+            req = urllib.request.Request(ENV.get('EUREKA_URL', 'http://127.0.0.1:8761') + '/eureka/apps',
                                          headers={'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=5) as res:
                 apps = json.load(res)['applications']['application']
@@ -127,20 +127,23 @@ def run():
         request('GET', '/api/medicamentos', token=wrong_issuer, status=(401,), label='Emissor JWT incorreto rejeitado')
 
     colaborador, _ = request('POST', '/api/colaboradores', {'nome': 'Médico ' + RUN, 'cargo': 'MEDICO',
-            'especialidade': 'Clínica geral', 'usuarioId': users['COLABORADOR']['id']}, admin, status=(201,))
+            'especialidade': 'Clínica geral', 'usuarioId': users['COLABORADOR']['id'], 'cpf': str(int(RUN,16)%100000000000).zfill(11), 'email': users['COLABORADOR']['email'], 'telefone': '71900000000', 'horarioTrabalho': '08:00 as 17:00', 'cargaHorariaSemanal': 40}, admin, status=(201,))
     cid = colaborador['id']
     request('POST', '/api/colaboradores', {'nome': 'Duplicado', 'cargo': 'MEDICO',
-            'usuarioId': users['COLABORADOR']['id']}, admin, status=(409,), label='Vínculo duplicado de colaborador retorna 409')
+            'usuarioId': users['COLABORADOR']['id'], 'cpf': colaborador['cpf'], 'email': users['COLABORADOR']['email'], 'telefone': '71900000000', 'horarioTrabalho': '08:00 as 17:00', 'cargaHorariaSemanal': 40}, admin, status=(409,), label='Vínculo duplicado de colaborador retorna 409')
     request('POST', '/api/colaboradores', {'nome': 'Negado', 'cargo': 'MEDICO'}, tokens['USUARIO'], status=(403,), label='Recepção não cadastra colaboradores')
     paciente, _ = request('POST', '/api/pacientes', {'nomeCompleto': 'Paciente integração ' + RUN,
-            'cpf': str(int(RUN, 16)).zfill(11)[-11:], 'dataNascimento': '1995-06-15'}, tokens['USUARIO'], status=(201,))
+            'cpf': str(int(RUN, 16)).zfill(11)[-11:], 'dataNascimento': '1995-06-15', 'telefone': '71900000001', 'medicoId': cid}, tokens['USUARIO'], status=(201,))
     pid = paciente['id']
     prontuarios, _ = request('GET', f'/api/prontuarios?pacienteId={pid}', token=admin)
     check(len(prontuarios) == 1 and prontuarios[0]['idPaciente'] == pid, 'Paciente cria prontuário automaticamente')
     rid = prontuarios[0]['id']
+    duplicado = {'nomeCompleto': 'Paciente duplicado', 'cpf': paciente['cpf'], 'dataNascimento': '1995-06-15', 'telefone': '71900000001', 'medicoId': cid}
+    request('POST', '/api/pacientes', duplicado, tokens['USUARIO'], status=(409,), label='CPF duplicado é bloqueado pelo banco PostgreSQL')
+    request('POST', '/api/pacientes', {**duplicado, 'cpf': 'invalido'}, tokens['USUARIO'], status=(400,), label='CPF inválido retorna 400 antes da persistência')
     agendamento_body = {'pacienteId': pid, 'colaboradorId': cid,
             'dataConsulta': str(dt.date.today() + dt.timedelta(days=1)), 'horaConsulta': '10:30:00',
-            'clinicaId': 1, 'atendimentoParticular': True}
+            'clinicaId': paciente['clinicaId'], 'atendimentoParticular': True}
     request('POST', '/api/agendamentos', {**agendamento_body, 'pacienteId': 999999999}, tokens['USUARIO'], status=(400,), label='Agendamento rejeita paciente inexistente consultando o serviço real')
     agendamento, _ = request('POST', '/api/agendamentos', agendamento_body, tokens['USUARIO'], status=(201,))
     aid = agendamento['id']
@@ -156,7 +159,7 @@ def run():
     check(agendamento['status'] == 'FINALIZADO', 'Encerramento finaliza agendamento vinculado')
 
     medicamento_body = {'nome': 'Medicamento ' + RUN, 'descricao': 'Demonstração', 'dosagem': '500 mg',
-            'estoqueMinimo': 5, 'validade': str(dt.date.today() + dt.timedelta(days=365))}
+            'estoqueMinimo': 5, 'formaArmazenamento': 'AMBIENTE', 'validade': str(dt.date.today() + dt.timedelta(days=365))}
     medicamento, _ = request('POST', '/api/medicamentos', medicamento_body, tokens['COLABORADOR'], status=(201,))
     mid = medicamento['id']
     entrada, _ = request('POST', f'/api/medicamentos/{mid}/entrada', {'quantidade': 10}, tokens['COLABORADOR'])

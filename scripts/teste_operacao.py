@@ -50,6 +50,22 @@ def wait_registration():
         time.sleep(3)
     raise AssertionError('Serviços não voltaram ao Eureka')
 
+
+def wait_route(path, token):
+    """Espera uma leitura pela Gateway; não repete gravações após falhas."""
+    import urllib.request
+    deadline = time.monotonic() + 120
+    while time.monotonic() < deadline:
+        req = urllib.request.Request(t.BASE + path, headers={'Authorization': 'Bearer ' + token})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as res:
+                if res.status == 200:
+                    return
+        except OSError:
+            pass
+        time.sleep(3)
+    raise AssertionError('Rota não voltou a responder: ' + path)
+
 def run():
     admin = t.login(t.ENV.get('DEMO_ADMIN_EMAIL', 'admin@clinica.local'), t.ENV['DEMO_ADMIN_PASSWORD'])
     routes = ['/api/pacientes', '/api/prontuarios', '/api/agendamentos', '/api/atendimentos',
@@ -74,11 +90,11 @@ def run():
         check(len(get('/api/relatorios', admin)) == count, 'Falha de consulta não persiste relatório falso')
     finally:
         compose('up', '-d', '--wait', '--wait-timeout', '180', 'farmacia')
-        time.sleep(6)
+        wait_route('/api/medicamentos', admin)
 
     medicamento, _ = t.request('POST', '/api/medicamentos', {
         'nome': 'Teste de falha de auditoria ' + t.RUN, 'dosagem': '10 mg',
-        'estoqueMinimo': 1, 'validade': '2030-12-31'}, admin, status=(201,))
+        'estoqueMinimo': 1, 'formaArmazenamento': 'AMBIENTE', 'validade': '2030-12-31'}, admin, status=(201,))
     mid = medicamento['id']
     compose('stop', 'auditoria')
     try:
@@ -87,15 +103,32 @@ def run():
         check(headers.get('x-auditoria-status') == 'falha', 'Gateway sinaliza falha de Auditoria no cabeçalho')
     finally:
         compose('up', '-d', '--wait', '--wait-timeout', '180', 'auditoria')
-        time.sleep(6)
+        wait_route('/api/auditorias?size=1', admin)
     result, headers = t.request('POST', f'/api/medicamentos/{mid}/entrada', {'quantidade': 1}, admin)
     check(result['quantidade'] == 3 and headers.get('x-auditoria-status') == 'registrada',
           'Auditoria volta a registrar após recuperar o serviço')
+    compose('stop', 'db')
+    try:
+        t.request('GET', '/api/medicamentos', token=admin, status=(503,), label='Serviço informa indisponibilidade do PostgreSQL compartilhado')
+    finally:
+        compose('up', '-d', '--wait', '--wait-timeout', '180', 'db')
+        compose('up', '-d', '--wait', '--wait-timeout', '180')
+    check(get(f'/api/medicamentos/{mid}', admin)['quantidade'] == 3, 'Saldo permanece correto após reiniciar o PostgreSQL')
+    urls=set()
+    for service in ['usuario','paciente','atendimento','farmacia','auditoria','relatorio','colaboradores']:
+        container=subprocess.check_output([DOCKER,'compose','ps','-q',service],cwd=ROOT,text=True).strip()
+        variables=json.loads(subprocess.check_output([DOCKER,'inspect','--format','{{json .Config.Env}}',container],text=True))
+        values=dict(v.split('=',1) for v in variables if '=' in v)
+        urls.add(values['SPRING_DATASOURCE_URL'])
+    check(urls == {'jdbc:postgresql://db:5432/clinica_db'}, 'Sete serviços conectados ao mesmo banco PostgreSQL')
+    query="select json_build_object('tabelas',(select count(*) from information_schema.tables where table_schema='public'),'prontuarios',(select count(*) from prontuario),'movimentos',(select count(*) from movimentacao_estoque),'auditorias',(select count(*) from log_auditoria),'relatorios',(select count(*) from relatorio),'perfis_usuarios',(select count(*) from usuario_perfil));"
+    data=json.loads(subprocess.check_output([DOCKER,'compose','exec','-T','db','psql','-U','clinica','-d','clinica_db','-Atc',query],cwd=ROOT,text=True))
+    check(data['tabelas'] == 28 and data['movimentos'] >= 4 and data['auditorias'] > 0 and data['relatorios'] >= 4, 'Dados dos serviços persistidos no modelo relacional único')
     response = subprocess.run([DOCKER, 'compose', 'ps', '--format', 'json'], cwd=ROOT,
                                capture_output=True, text=True, check=True).stdout
     containers = [json.loads(line) for line in response.splitlines() if line.strip()]
-    check(len(containers) == 9 and all(c.get('Health') == 'healthy' for c in containers),
-          'Nove contêineres saudáveis ao terminar os testes')
+    check(len(containers) == 10 and all(c.get('Health') == 'healthy' for c in containers),
+          'Dez contêineres saudáveis ao terminar os testes')
 
 if __name__ == '__main__':
     success = False
