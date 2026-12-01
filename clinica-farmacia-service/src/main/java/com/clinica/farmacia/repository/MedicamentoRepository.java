@@ -7,6 +7,6 @@ import java.util.*;
 public interface MedicamentoRepository extends JpaRepository<Medicamento, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE) @Query("select m from Medicamento m where m.id = :id")
     Optional<Medicamento> bloquear(@Param("id") Long id);
-    @Query("select m from Medicamento m where m.ativo = true and m.quantidade <= m.estoqueMinimo")
+    @Query("select m from Medicamento m where m.status = 'ATIVO' and m.estoque.quantidade <= m.estoqueMinimo")
     List<Medicamento> estoqueBaixo();
 }
