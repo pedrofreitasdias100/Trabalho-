@@ -19,6 +19,9 @@ public class PacienteDTO {
     private String email;
     private String endereco;
     private Long convenioId;
+    private Long clinicaId;
+    private Long medicoId;
+    private Long especialidadeId;
     private String status;
     private LocalDateTime dataCadastro;
 }

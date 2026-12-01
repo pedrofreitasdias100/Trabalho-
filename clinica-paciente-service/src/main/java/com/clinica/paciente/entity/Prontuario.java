@@ -20,7 +20,7 @@ public class Prontuario {
     @Column(name = "id_paciente", nullable = false)
     private Long idPaciente;
 
-    @Column(name = "id_convenio")
+    @Transient
     private Long idConvenio;
 
     @Column(name = "data_cadastro", nullable = false)

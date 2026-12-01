@@ -49,6 +49,15 @@ public class Paciente {
     @Column(name = "motivo_inativacao")
     private String motivoInativacao;
 
+    @Column(name="id_clinica",nullable=false)
+    private Long idClinica;
+
+    @Column(name="id_medico",nullable=false)
+    private Long idMedico;
+
+    @Column(name="id_especialidade",nullable=false)
+    private Long idEspecialidade;
+
     @Column(nullable = false, length = 20)
     @Builder.Default
     private String status = "ATIVO";

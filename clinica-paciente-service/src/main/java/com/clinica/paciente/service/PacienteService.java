@@ -20,12 +20,14 @@ import java.util.stream.Collectors;
 @Service
 public class PacienteService {
     private final PacienteRepository pacienteRepo;
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
     private final ProntuarioRepository prontuarioRepo;
     private final PacienteConvenioRepository pacienteConvenioRepo;
 
     public PacienteService(PacienteRepository pacienteRepo,
                            ProntuarioRepository prontuarioRepo,
-                           PacienteConvenioRepository pacienteConvenioRepo) {
+                           PacienteConvenioRepository pacienteConvenioRepo,org.springframework.jdbc.core.JdbcTemplate jdbc) {
+        this.jdbc=jdbc;
         this.pacienteRepo = pacienteRepo;
         this.prontuarioRepo = prontuarioRepo;
         this.pacienteConvenioRepo = pacienteConvenioRepo;
@@ -47,14 +49,27 @@ public class PacienteService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome completo é obrigatório");
         }
 
+        if(dto.getCpf()==null||!dto.getCpf().replaceAll("\\D", "").matches("[0-9]{11}")||dto.getDataNascimento()==null||dto.getTelefone()==null||dto.getTelefone().isBlank()||dto.getMedicoId()==null){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"CPF, nascimento, telefone e médico são obrigatórios");
+        }
+        Long clinica=dto.getClinicaId();
+        if(clinica==null)clinica=jdbc.queryForObject("select id_clinica from usuario where id_usuario=?",Long.class,Long.valueOf(org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication().getName()));
+        var medicos=jdbc.queryForList("select c.id_especialidade from colaborador c join funcao f on f.id_funcao=c.id_funcao where c.id_colaborador=? and c.id_clinica=? and c.status='ATIVO' and f.nome='MEDICO'",Long.class,dto.getMedicoId(),clinica);
+        if(medicos.isEmpty())throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Médico ativo da clínica não encontrado");
+        Long especialidade=dto.getEspecialidadeId()!=null?dto.getEspecialidadeId():medicos.getFirst();
+        if(especialidade==null)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Especialidade obrigatória");
+        if(dto.getConvenioId()!=null&&jdbc.queryForList("select id_convenio from convenio where id_convenio=? and id_clinica=? and status='ATIVO'",Long.class,dto.getConvenioId(),clinica).isEmpty())throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Convênio inválido");
         Paciente paciente = Paciente.builder()
                 .nomeCompleto(dto.getNomeCompleto().trim())
-                .cpf(dto.getCpf())
+                .cpf(dto.getCpf().replaceAll("\\D", ""))
                 .dataNascimento(dto.getDataNascimento())
                 .sexo(dto.getSexo())
                 .telefone(dto.getTelefone())
                 .email(dto.getEmail())
                 .endereco(dto.getEndereco())
+                .idClinica(clinica)
+                .idMedico(dto.getMedicoId())
+                .idEspecialidade(especialidade)
                 .status("ATIVO")
                 .dataCadastro(LocalDateTime.now())
                 .build();
@@ -71,15 +86,6 @@ public class PacienteService {
             pacienteConvenioRepo.save(pc);
         }
 
-        // Regra do projeto: 1 prontuário por paciente criado automaticamente
-        Prontuario prontuario = Prontuario.builder()
-                .idPaciente(salvo.getId())
-                .idConvenio(dto.getConvenioId())
-                .status("ATIVO")
-                .dataCadastro(LocalDateTime.now())
-                .build();
-        prontuarioRepo.save(prontuario);
-
         return toDTO(salvo);
     }
 
@@ -89,13 +95,22 @@ public class PacienteService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Paciente não encontrado"));
 
         if (dto.getNomeCompleto() != null) p.setNomeCompleto(dto.getNomeCompleto());
-        if (dto.getCpf() != null) p.setCpf(dto.getCpf());
+        if (dto.getCpf() != null) {
+            String cpf=dto.getCpf().replaceAll("\\D","");
+            if(!cpf.matches("[0-9]{11}"))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"CPF deve conter 11 dígitos");
+            p.setCpf(cpf);
+        }
         if (dto.getDataNascimento() != null) p.setDataNascimento(dto.getDataNascimento());
         if (dto.getSexo() != null) p.setSexo(dto.getSexo());
         if (dto.getTelefone() != null) p.setTelefone(dto.getTelefone());
         if (dto.getEmail() != null) p.setEmail(dto.getEmail());
         if (dto.getEndereco() != null) p.setEndereco(dto.getEndereco());
 
+        if(dto.getMedicoId()!=null){
+            if(jdbc.queryForList("select id_colaborador from colaborador where id_colaborador=? and id_clinica=? and status='ATIVO'",Long.class,dto.getMedicoId(),p.getIdClinica()).isEmpty())throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Médico inválido");
+            p.setIdMedico(dto.getMedicoId());
+        }
+        if(dto.getEspecialidadeId()!=null)p.setIdEspecialidade(dto.getEspecialidadeId());
         Paciente atualizado = pacienteRepo.save(p);
         return toDTO(atualizado);
     }
@@ -167,6 +182,9 @@ public class PacienteService {
                 .endereco(p.getEndereco())
                 .status(p.getStatus())
                 .dataCadastro(p.getDataCadastro())
+                .clinicaId(p.getIdClinica())
+                .medicoId(p.getIdMedico())
+                .especialidadeId(p.getIdEspecialidade())
                 .convenioId(convId)
                 .build();
     }
