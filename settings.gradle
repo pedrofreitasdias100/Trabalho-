@@ -1,2 +1,3 @@
 rootProject.name = 'clinica-integrada'
 include 'clinica-eureka-server'
+include 'clinica-usuario-service'
