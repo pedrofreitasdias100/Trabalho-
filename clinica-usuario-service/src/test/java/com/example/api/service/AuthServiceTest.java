@@ -38,6 +38,14 @@ class AuthServiceTest {
     }
 
     @Test
+    void autenticaIdentificadorBigint() {
+        var usuario=new UsuarioResponseDTO();
+        usuario.setStatus(true);
+        when(usuarioService.getUsuarioById(3000000000L)).thenReturn(usuario);
+        assertEquals("3000000000",authService.autenticarToken(token("3000000000")).getName());
+    }
+
+    @Test
     void rejeitaUsuarioInativoOuExcluido() {
         var usuario = new UsuarioResponseDTO();
         when(usuarioService.getUsuarioById(42)).thenReturn(usuario);
@@ -48,7 +56,7 @@ class AuthServiceTest {
 
     @Test
     void rejeitaIdentificadorInvalido() {
-        for (String subject : new String[] {"abc", "0", "-1", "999999999999999"}) {
+        for (String subject : new String[] {"abc", "0", "-1", "9999999999999999999999"}) {
             assertThrows(OAuth2AuthenticationException.class, () -> authService.autenticarToken(token(subject)));
         }
         verifyNoInteractions(usuarioService);

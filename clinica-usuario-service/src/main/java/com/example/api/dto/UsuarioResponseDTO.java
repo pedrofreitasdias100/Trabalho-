@@ -8,7 +8,7 @@ public class UsuarioResponseDTO {
     }
 
     public UsuarioResponseDTO(Long id, String nome, String email, String senha, Instant dataCadastro, Instant dataUltimoAcesso,
-            int idClinica, boolean status, String motivoInatividade, Instant dataInatividade) {
+            long idClinica, boolean status, String motivoInatividade, Instant dataInatividade) {
         this.id = id;
         this.nome = nome;
         this.email = email;
@@ -33,7 +33,7 @@ public class UsuarioResponseDTO {
 
     private Instant dataUltimoAcesso;
 
-    private int idClinica;
+    private long idClinica;
 
     private Long perfilId;
 
@@ -91,11 +91,11 @@ public class UsuarioResponseDTO {
         this.dataUltimoAcesso = dataUltimoAcesso;
     }
 
-    public int getIdClinica() {
+    public long getIdClinica() {
         return idClinica;
     }
 
-    public void setIdClinica(int idClinica) {
+    public void setIdClinica(long idClinica) {
         this.idClinica = idClinica;
     }
 

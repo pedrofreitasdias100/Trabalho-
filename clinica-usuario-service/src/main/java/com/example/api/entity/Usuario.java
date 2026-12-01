@@ -28,7 +28,7 @@ public class Usuario {
     private Instant dataUltimoAcesso;
 
     @Column(name = "id_clinica", nullable = false)
-    private int idClinica;
+    private long idClinica;
 
     @Column(name = "status", nullable = false)
     private boolean status;
@@ -98,11 +98,11 @@ public class Usuario {
         this.dataUltimoAcesso = dataUltimoAcesso;
     }
 
-    public int getIdClinica() {
+    public long getIdClinica() {
         return idClinica;
     }
 
-    public void setIdClinica(int idClinica) {
+    public void setIdClinica(long idClinica) {
         this.idClinica = idClinica;
     }
 

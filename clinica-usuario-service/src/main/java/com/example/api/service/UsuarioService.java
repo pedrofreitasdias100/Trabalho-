@@ -27,8 +27,8 @@ public class UsuarioService {
     @Autowired
     private PerfilService perfilService;
 
-    public UsuarioResponseDTO getUsuarioById(int id) {
-        Usuario usuario = usuarioRepository.findById(id).get();
+    public UsuarioResponseDTO getUsuarioById(long id) {
+        Usuario usuario = usuarioRepository.findById((long) id).get();
         return UsuarioMapper.toResponse(usuario);
     }
 
@@ -38,7 +38,7 @@ public class UsuarioService {
         return UsuarioMapper.toResponse(usuario);
     }
 
-    public List<UsuarioResponseDTO> getUsuarioByIdClinica(int idClinica) {
+    public List<UsuarioResponseDTO> getUsuarioByIdClinica(long idClinica) {
         List<Usuario> usuarios = usuarioRepository.findByIdClinica(idClinica);
         return usuarios.stream()
                 .map(UsuarioMapper::toResponse)
@@ -59,9 +59,9 @@ public class UsuarioService {
         return usuarioRepository.save(usuarioEntity);
     }
 
-    public Usuario updateUsuario(int id, UsuarioRequestDTO usuario) {
+    public Usuario updateUsuario(long id, UsuarioRequestDTO usuario) {
         validarPerfil(usuario.getPerfilId());
-        Usuario usuarioEntity = usuarioRepository.findById(id).get();
+        Usuario usuarioEntity = usuarioRepository.findById((long) id).get();
 
         usuarioEntity.setNome(usuario.getNome());
         usuarioEntity.setEmail(usuario.getEmail());
@@ -84,16 +84,16 @@ public class UsuarioService {
         }
     }
 
-    public Usuario updateUsuarioStatus(int id, boolean status) {
-        Usuario usuario = usuarioRepository.findById(id)
+    public Usuario updateUsuarioStatus(long id, boolean status) {
+        Usuario usuario = usuarioRepository.findById((long) id)
             .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado"));
 
         usuario.setStatus(status);
         return usuarioRepository.save(usuario);
     }
 
-    public UsuarioResponseDTO deleteUsuario(int id) {
-        Usuario usuario = usuarioRepository.findById(id)
+    public UsuarioResponseDTO deleteUsuario(long id) {
+        Usuario usuario = usuarioRepository.findById((long) id)
                 .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado"));
 
         usuarioRepository.delete(usuario);
@@ -101,8 +101,8 @@ public class UsuarioService {
         return UsuarioMapper.toResponse(usuario);
     }
 
-    public Usuario atualizarUltimoAcesso(int id) {
-        Usuario usuario = usuarioRepository.findById(id)
+    public Usuario atualizarUltimoAcesso(long id) {
+        Usuario usuario = usuarioRepository.findById((long) id)
             .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado"));
 
         usuario.setDataUltimoAcesso(java.time.Instant.now());

@@ -13,6 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.example.api.entity.Usuario;
 
 @SpringBootTest(properties = {
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        "POSTGRES_PASSWORD=senha-apenas-para-testes",
     "spring.datasource.url=jdbc:h2:mem:usuarios_test;DB_CLOSE_DELAY=-1",
     "eureka.client.enabled=false", "app.auth.jwt-secret=chave-apenas-para-testes-com-32-bytes"
 })

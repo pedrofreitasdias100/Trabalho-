@@ -27,12 +27,12 @@ public class UsuarioController {
     private UsuarioService usuarioService;
 
     @GetMapping("/{id}")    
-    public UsuarioResponseDTO getUsuario (@PathVariable  int id) {
+    public UsuarioResponseDTO getUsuario (@PathVariable  long id) {
         return usuarioService.getUsuarioById(id);
     }
 
     @GetMapping("/clinica/{idClinica}")
-    public List<UsuarioResponseDTO> getUsuarioByClinica (@PathVariable int idClinica) {
+    public List<UsuarioResponseDTO> getUsuarioByClinica (@PathVariable long idClinica) {
         return usuarioService.getUsuarioByIdClinica(idClinica);
     }
 
@@ -43,14 +43,14 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
-    public UsuarioResponseDTO updateUsuario(@PathVariable int id, @jakarta.validation.Valid @RequestBody UsuarioRequestDTO usuario) {
+    public UsuarioResponseDTO updateUsuario(@PathVariable long id, @jakarta.validation.Valid @RequestBody UsuarioRequestDTO usuario) {
         Usuario updatedUsuario = usuarioService.updateUsuario(id, usuario);
         return UsuarioMapper.toResponse(updatedUsuario);
     }
 
     @PatchMapping("/{id}/status")
     public UsuarioResponseDTO updateUsuarioStatus(
-            @PathVariable int id,
+            @PathVariable long id,
             @RequestBody boolean status) {
 
         Usuario updatedUsuario = usuarioService.updateUsuarioStatus(id, status);
@@ -58,7 +58,7 @@ public class UsuarioController {
     }
 
     @DeleteMapping ("/{id}")
-    public UsuarioResponseDTO deleteUsuario (@PathVariable int id) {
+    public UsuarioResponseDTO deleteUsuario (@PathVariable long id) {
         return usuarioService.deleteUsuario(id);
     }
 }

@@ -51,7 +51,7 @@ public class AuthService {
         }
 
         Long id = usuario.getId();
-        usuarioService.atualizarUltimoAcesso(id.intValue());
+        usuarioService.atualizarUltimoAcesso(id.longValue());
 
         var perfil = usuario.getPerfilId() == null ? null : perfilService.getPerfilById(usuario.getPerfilId());
 
@@ -71,9 +71,9 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public JwtAuthenticationToken autenticarToken(Jwt jwt) {
-        int id;
+        long id;
         try {
-            id = Integer.parseInt(jwt.getSubject());
+            id = Long.parseLong(jwt.getSubject());
         } catch (NumberFormatException exception) {
             throw tokenInvalido();
         }
@@ -95,7 +95,7 @@ public class AuthService {
         var perfil = usuario.getPerfilId() == null ? null : perfilService.getPerfilById(usuario.getPerfilId());
         var authorities = perfil == null ? List.<org.springframework.security.core.authority.SimpleGrantedAuthority>of()
                 : List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_" + perfil.getNomePerfil().toUpperCase(java.util.Locale.ROOT)));
-        return new JwtAuthenticationToken(jwt, authorities, Integer.toString(id));
+        return new JwtAuthenticationToken(jwt, authorities, Long.toString(id));
     }
 
     private static OAuth2AuthenticationException tokenInvalido() {

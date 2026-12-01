@@ -44,7 +44,7 @@ class UsuarioPerfilTest {
         assertEquals(3L, UsuarioMapper.toResponse(criado).getPerfilId());
 
         var usuario = new Usuario();
-        when(repository.findById(1)).thenReturn(Optional.of(usuario));
+        when(repository.findById(1L)).thenReturn(Optional.of(usuario));
         assertEquals(3L, service.updateUsuario(1, request).getPerfilId());
     }
 

@@ -8,7 +8,7 @@ public class UsuarioRequestDTO {
     }
 
     public UsuarioRequestDTO(Long id, String nome, String email, String senha, Instant dataCadastro, Instant dataUltimoAcesso,
-            int idClinica, boolean status, String motivoInatividade, Instant dataInatividade) {
+            long idClinica, boolean status, String motivoInatividade, Instant dataInatividade) {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
@@ -26,7 +26,7 @@ public class UsuarioRequestDTO {
 
     private String senha;
 
-    private int idClinica;
+    private long idClinica;
 
     @jakarta.validation.constraints.NotNull
     @jakarta.validation.constraints.Positive
@@ -60,11 +60,11 @@ public class UsuarioRequestDTO {
         this.email = email;
     }
 
-    public int getIdClinica() {
+    public long getIdClinica() {
         return this.idClinica;
     }
 
-    public void setIdClinica(int idClinica) {
+    public void setIdClinica(long idClinica) {
         this.idClinica = idClinica;
     }
 

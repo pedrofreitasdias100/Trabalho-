@@ -11,4 +11,7 @@ public class ApiExceptionHandler {
     @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     Map<String, String> conflict() { return Map.of("mensagem", "Registro já existente ou dados incompatíveis"); }
+ @ExceptionHandler({org.springframework.dao.DataAccessException.class,org.springframework.transaction.CannotCreateTransactionException.class})
+ @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+ public Map<String,String> indisponivel(){return Map.of("mensagem","Banco de dados temporariamente indisponível.");}
 }
