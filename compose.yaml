@@ -3,9 +3,15 @@ name: clinica-integrada
 x-env: &env
   EUREKA_URI: http://eureka:8761/eureka/
   EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
-  JWT_SECRET: ${JWT_SECRET:?Execute iniciar.ps1 ou copie .env.example para .env}
   JAVA_TOOL_OPTIONS: -Xms64m -Xmx256m -XX:ActiveProcessorCount=2
   TZ: America/Sao_Paulo
+
+x-db-env: &db-env
+  <<: *env
+  JWT_SECRET: ${JWT_SECRET:?Execute iniciar.ps1 ou configure o .env}
+  SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/clinica_db
+  SPRING_DATASOURCE_USERNAME: clinica
+  SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
 
 x-base: &base
   restart: unless-stopped
@@ -17,6 +23,27 @@ x-base: &base
       max-file: "3"
 
 services:
+  db:
+    <<: *base
+    image: postgres:16
+    environment:
+      POSTGRES_DB: clinica_db
+      POSTGRES_USER: clinica
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
+      TZ: America/Sao_Paulo
+      PGTZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./bd/sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U clinica -d clinica_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+
   eureka:
     <<: *base
     build: ./clinica-eureka-server
@@ -36,14 +63,14 @@ services:
     <<: *base
     build: ./clinica-usuario-service
     environment:
-      <<: *env
+      <<: *db-env
       EUREKA_INSTANCE_HOSTNAME: usuario
       APP_DEMO_ENABLED: ${APP_DEMO_ENABLED:-true}
       DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-admin@clinica.local}
       DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:?Defina DEMO_ADMIN_PASSWORD no .env}
-    volumes:
-      - usuario-data:/app/data
     depends_on:
+      db:
+        condition: service_healthy
       eureka:
         condition: service_healthy
     healthcheck:
@@ -57,11 +84,11 @@ services:
     <<: *base
     build: ./clinica-paciente-service
     environment:
-      <<: *env
+      <<: *db-env
       EUREKA_INSTANCE_HOSTNAME: paciente
-    volumes:
-      - paciente-data:/app/data
     depends_on:
+      db:
+        condition: service_healthy
       eureka:
         condition: service_healthy
     healthcheck:
@@ -75,11 +102,11 @@ services:
     <<: *base
     build: ./clinica-atendimento-service
     environment:
-      <<: *env
+      <<: *db-env
       EUREKA_INSTANCE_HOSTNAME: atendimento
-    volumes:
-      - atendimento-data:/app/data
     depends_on:
+      db:
+        condition: service_healthy
       eureka:
         condition: service_healthy
     healthcheck:
@@ -93,11 +120,11 @@ services:
     <<: *base
     build: ./clinica-farmacia-service
     environment:
-      <<: *env
+      <<: *db-env
       EUREKA_INSTANCE_HOSTNAME: farmacia
-    volumes:
-      - farmacia-data:/app/data
     depends_on:
+      db:
+        condition: service_healthy
       eureka:
         condition: service_healthy
     healthcheck:
@@ -111,11 +138,11 @@ services:
     <<: *base
     build: ./clinica-auditoria-service
     environment:
-      <<: *env
+      <<: *db-env
       EUREKA_INSTANCE_HOSTNAME: auditoria
-    volumes:
-      - auditoria-data:/app/data
     depends_on:
+      db:
+        condition: service_healthy
       eureka:
         condition: service_healthy
     healthcheck:
@@ -129,11 +156,11 @@ services:
     <<: *base
     build: ./clinica-relatorio-service
     environment:
-      <<: *env
+      <<: *db-env
       EUREKA_INSTANCE_HOSTNAME: relatorio
-    volumes:
-      - relatorio-data:/app/data
     depends_on:
+      db:
+        condition: service_healthy
       eureka:
         condition: service_healthy
     healthcheck:
@@ -147,11 +174,11 @@ services:
     <<: *base
     build: ./clinica-colaboradores-service
     environment:
-      <<: *env
+      <<: *db-env
       EUREKA_INSTANCE_HOSTNAME: colaboradores
-    volumes:
-      - colaboradores-data:/app/data
     depends_on:
+      db:
+        condition: service_healthy
       eureka:
         condition: service_healthy
     healthcheck:
@@ -194,10 +221,4 @@ services:
       start_period: 60s
 
 volumes:
-  usuario-data:
-  paciente-data:
-  atendimento-data:
-  farmacia-data:
-  auditoria-data:
-  relatorio-data:
-  colaboradores-data:
+  postgres-data:

@@ -20,6 +20,14 @@ if (-not (Test-Path -LiteralPath '.env')) {
     @("JWT_SECRET=$jwt", 'APP_DEMO_ENABLED=true', 'DEMO_ADMIN_EMAIL=admin@clinica.local', "DEMO_ADMIN_PASSWORD=$password") | Set-Content -LiteralPath '.env' -Encoding ascii
     Write-Host 'Configuração criada. Credenciais de demonstração disponíveis no arquivo .env.'
 }
+$databaseConfigured = Get-Content -LiteralPath '.env' | Where-Object { $_ -match '^POSTGRES_PASSWORD=.+$' }
+if (-not $databaseConfigured) {
+    $databaseBytes = New-Object byte[] 36
+    $databaseRng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $databaseRng.GetBytes($databaseBytes)
+    $databaseRng.Dispose()
+    ('POSTGRES_PASSWORD=' + [Convert]::ToBase64String($databaseBytes)) | Add-Content -LiteralPath '.env' -Encoding ascii
+}
 docker compose config --quiet
 if ($LASTEXITCODE -ne 0) { throw 'Configuração Compose inválida.' }
 if (-not $SemBuild) {
