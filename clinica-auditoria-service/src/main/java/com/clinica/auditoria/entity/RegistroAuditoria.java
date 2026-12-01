@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Immutable
-@Table(name = "registro_auditoria", indexes = {
+@Table(name = "log_auditoria", indexes = {
         @Index(name = "idx_auditoria_usuario", columnList = "id_usuario"),
         @Index(name = "idx_auditoria_servico", columnList = "servico"),
         @Index(name = "idx_auditoria_data", columnList = "data_hora")
@@ -25,7 +25,7 @@ public class RegistroAuditoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_registro")
+    @Column(name = "id_log")
     private Long id;
 
     /** Quem executou a ação (vem do JWT). */
@@ -48,18 +48,24 @@ public class RegistroAuditoria {
     @Column(length = 50)
     private String entidade;
 
-    @Column(name = "id_entidade")
+    @Convert(converter=IdentificadorConverter.class)
+    @Column(name = "id_registro",columnDefinition="text")
     private Long idEntidade;
 
-    @Column(length = 1000)
+    @Column(name="descricao",columnDefinition="text")
     private String detalhes;
+
+    @Column(name="usuario_identificacao",nullable=false,columnDefinition="text")
+    private String usuarioIdentificacao;
+    @Column(name="id_clinica")
+    private Long idClinica;
 
     /** SUCESSO ou FALHA. */
     @Column(nullable = false, length = 10)
     @Builder.Default
     private String resultado = "SUCESSO";
 
-    @Column(name = "ip_origem", length = 60)
+    @Column(name = "endereco_ip", length = 45)
     private String ipOrigem;
 
     @Column(name = "data_hora", nullable = false)

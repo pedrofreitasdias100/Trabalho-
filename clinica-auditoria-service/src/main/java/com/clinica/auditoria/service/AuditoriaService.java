@@ -38,6 +38,7 @@ public class AuditoriaService {
         RegistroAuditoria registro = RegistroAuditoria.builder()
                 .idUsuario(Long.parseLong(jwt.getSubject()))
                 .perfil(jwt.getClaimAsString("perfilNome"))
+                .usuarioIdentificacao(jwt.getSubject())
                 .servico(req.getServico().trim().toLowerCase())
                 .acao(req.getAcao().trim().toUpperCase())
                 .entidade(req.getEntidade() == null ? null : req.getEntidade().trim())
