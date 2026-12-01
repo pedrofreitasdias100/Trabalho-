@@ -51,9 +51,16 @@ public class Agendamento {
     @Column(name = "id_convenio")
     private Long idConvenio;
 
-    @Column(name = "atendimento_particular", nullable = false)
+    @Transient
     @Builder.Default
     private boolean atendimentoParticular = false;
+
+    @Column(name="data_hora_recepcao")
+    private LocalDateTime dataHoraRecepcao;
+    @Column(name="id_usuario_recepcao")
+    private Long idUsuarioRecepcao;
+    @Column(name="data_inativacao")
+    private LocalDateTime dataInativacao;
 
     @Column(name = "motivo_inativacao")
     private String motivoInativacao;

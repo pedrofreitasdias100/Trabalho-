@@ -13,6 +13,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {
+        "spring.jpa.hibernate.ddl-auto=create-drop",
+        "POSTGRES_PASSWORD=senha-apenas-para-testes",
         "eureka.client.enabled=false",
         "spring.datasource.url=jdbc:h2:mem:autorizacao;DB_CLOSE_DELAY=-1",
         "app.auth.jwt-secret=chave-apenas-para-testes-com-32-bytes"

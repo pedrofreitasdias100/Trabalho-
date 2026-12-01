@@ -49,7 +49,18 @@ public class Atendimento {
 
     @Column(nullable = false, length = 20)
     @Builder.Default
-    private String status = "EM_ANDAMENTO";
+    private String status = "ATIVO";
+
+    @Column(name="id_clinica",nullable=false)
+    private Long idClinica;
+    @Column(nullable=false,columnDefinition="text")
+    private String especialidade;
+    @Column(name="convenio_nome",nullable=false,columnDefinition="text")
+    private String convenioNome;
+    @Column(nullable=false)
+    private boolean internado;
+    @Column(name="data_hora_recepcao")
+    private LocalDateTime dataHoraRecepcao;
 
     @Column(name = "id_agendamento")
     private Long idAgendamento;
