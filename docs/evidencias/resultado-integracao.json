@@ -1,6 +1,6 @@
 {
-  "inicio": "2026-12-01T01:11:43.411102+00:00",
-  "gateway": "http://localhost:8080",
+  "inicio": "2026-12-01T19:04:09.391229+00:00",
+  "gateway": "http://127.0.0.1:8080",
   "sucesso": true,
   "verificacoes": [
     {
@@ -160,11 +160,19 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "GET /api/prontuarios?pacienteId=1: esperado (200,), recebido 200",
+      "teste": "GET /api/prontuarios?pacienteId=5: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
       "teste": "Paciente cria prontuário automaticamente",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "CPF duplicado é bloqueado pelo banco PostgreSQL",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "CPF inválido retorna 400 antes da persistência",
       "resultado": "PASSOU"
     },
     {
@@ -176,7 +184,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "POST /api/agendamentos/1/recepcao: esperado (200,), recebido 200",
+      "teste": "POST /api/agendamentos/3/recepcao: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -188,7 +196,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "PUT /api/atendimentos/1: esperado (200,), recebido 200",
+      "teste": "PUT /api/atendimentos/3: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -196,7 +204,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "PATCH /api/atendimentos/1/encerrar: esperado (200,), recebido 200",
+      "teste": "PATCH /api/atendimentos/3/encerrar: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -204,7 +212,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "GET /api/agendamentos/1: esperado (200,), recebido 200",
+      "teste": "GET /api/agendamentos/3: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -216,7 +224,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "POST /api/medicamentos/1/entrada: esperado (200,), recebido 200",
+      "teste": "POST /api/medicamentos/4/entrada: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -224,7 +232,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "POST /api/medicamentos/1/saida: esperado (200,), recebido 200",
+      "teste": "POST /api/medicamentos/4/saida: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -336,7 +344,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "PATCH /api/colaboradores/1/status?ativo=false: esperado (200,), recebido 200",
+      "teste": "PATCH /api/colaboradores/4/status?ativo=false: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -344,11 +352,11 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "PATCH /api/pacientes/1/inativar: esperado (200,), recebido 200",
+      "teste": "PATCH /api/pacientes/5/inativar: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
-      "teste": "GET /api/prontuarios?pacienteId=1: esperado (200,), recebido 200",
+      "teste": "GET /api/prontuarios?pacienteId=5: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -356,7 +364,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "PATCH /api/medicamentos/1/inativar: esperado (200,), recebido 200",
+      "teste": "PATCH /api/medicamentos/4/inativar: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
@@ -364,7 +372,7 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "PATCH /api/usuario/2/status: esperado (200,), recebido 200",
+      "teste": "PATCH /api/usuario/6/status: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {

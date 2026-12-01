@@ -1,17 +1,17 @@
 # Validação do Clin+
 
-Ambiente: Docker Compose com contêineres Linux.
+Ambiente: Docker Compose com contêineres Linux e PostgreSQL 16 compartilhado pelos sete serviços de negócio.
 
 Resultado: aprovado.
 
 | Verificação | Resultado |
 | --- | --- |
 | Build de nove imagens Linux a partir do código-fonte, com testes em cada Dockerfile | Passou |
-| Testes Java de autenticação, persistência, domínio, integração HTTP e permissões | 26 passaram |
-| Verificações completas pela Gateway | 92 passaram |
-| Verificações operacionais e de persistência | 14 passaram |
-| Requisições de apoio ao teste operacional | 28 passaram |
-| Contêineres saudáveis ao término | 9 de 9 |
+| Testes Java de autenticação, persistência, domínio, integração HTTP e permissões | 33 passaram |
+| Verificações completas pela Gateway | 94 passaram |
+| Verificações operacionais e de persistência | 17 passaram |
+| Requisições de apoio ao teste operacional | 30 passaram |
+| Contêineres saudáveis ao término | 10 de 10 |
 
 ## Fluxos testados
 
@@ -34,11 +34,13 @@ Com a Farmácia parada, a geração de relatório retornou indisponibilidade e n
 
 Com a Auditoria parada, uma entrada de estoque permaneceu confirmada e retornou `X-Auditoria-Status: falha`. Depois de restaurar a Auditoria, uma nova movimentação retornou `registrada`. Essa política evita repetir uma gravação de negócio já confirmada. Não há fila persistente de reenvio nem reprocessamento automático da auditoria perdida nessa simulação.
 
+Com o PostgreSQL parado, a consulta de medicamentos retornou 503. Depois da restauração, o saldo permaneceu correto e os dez contêineres voltaram ao estado saudável. O teste confirmou que os sete serviços utilizam `jdbc:postgresql://db:5432/clinica_db` e que os dados estão nas 28 tabelas do banco único.
+
 ## Evidências e reprodução
 
 - `evidencias/resultado-integracao.json`: todas as verificações pela Gateway.
 - `evidencias/resultado-operacao.json`: persistência, falhas controladas e recuperação.
-- `evidencias/containers.json`: estado dos nove contêineres.
+- `evidencias/containers.json`: estado dos dez contêineres.
 - `verificacao-build.json`: resumo estruturado.
 - `../scripts/teste_integracao.py` e `../scripts/teste_operacao.py`: testes reproduzíveis com a biblioteca padrão do Python.
 

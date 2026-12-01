@@ -1,41 +1,56 @@
 [
   {
-    "Service": "atendimento",
-    "Name": "clinica-integrada-atendimento-1",
+    "ExitCode": 0,
+    "Health": "healthy",
     "Image": "clinica-integrada-atendimento",
-    "State": "running",
-    "Health": "healthy",
-    "ExitCode": 0,
+    "Name": "clinica-integrada-atendimento-1",
     "Ports": "",
-    "Publishers": []
+    "Publishers": [],
+    "Service": "atendimento",
+    "State": "running"
   },
   {
-    "Service": "auditoria",
-    "Name": "clinica-integrada-auditoria-1",
+    "ExitCode": 0,
+    "Health": "healthy",
     "Image": "clinica-integrada-auditoria",
-    "State": "running",
-    "Health": "healthy",
-    "ExitCode": 0,
+    "Name": "clinica-integrada-auditoria-1",
     "Ports": "",
-    "Publishers": []
+    "Publishers": [],
+    "Service": "auditoria",
+    "State": "running"
   },
   {
-    "Service": "colaboradores",
-    "Name": "clinica-integrada-colaboradores-1",
+    "ExitCode": 0,
+    "Health": "healthy",
     "Image": "clinica-integrada-colaboradores",
-    "State": "running",
-    "Health": "healthy",
-    "ExitCode": 0,
+    "Name": "clinica-integrada-colaboradores-1",
     "Ports": "",
-    "Publishers": []
+    "Publishers": [],
+    "Service": "colaboradores",
+    "State": "running"
   },
   {
-    "Service": "eureka",
-    "Name": "clinica-integrada-eureka-1",
-    "Image": "clinica-integrada-eureka",
-    "State": "running",
-    "Health": "healthy",
     "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "postgres:16",
+    "Name": "clinica-integrada-db-1",
+    "Ports": "127.0.0.1:5433->5432/tcp",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 5432,
+        "PublishedPort": 5433,
+        "Protocol": "tcp"
+      }
+    ],
+    "Service": "db",
+    "State": "running"
+  },
+  {
+    "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "clinica-integrada-eureka",
+    "Name": "clinica-integrada-eureka-1",
     "Ports": "127.0.0.1:8761->8761/tcp",
     "Publishers": [
       {
@@ -44,25 +59,25 @@
         "PublishedPort": 8761,
         "Protocol": "tcp"
       }
-    ]
+    ],
+    "Service": "eureka",
+    "State": "running"
   },
   {
-    "Service": "farmacia",
-    "Name": "clinica-integrada-farmacia-1",
+    "ExitCode": 0,
+    "Health": "healthy",
     "Image": "clinica-integrada-farmacia",
-    "State": "running",
-    "Health": "healthy",
-    "ExitCode": 0,
+    "Name": "clinica-integrada-farmacia-1",
     "Ports": "",
-    "Publishers": []
+    "Publishers": [],
+    "Service": "farmacia",
+    "State": "running"
   },
   {
-    "Service": "gateway",
-    "Name": "clinica-integrada-gateway-1",
-    "Image": "clinica-integrada-gateway",
-    "State": "running",
-    "Health": "healthy",
     "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "clinica-integrada-gateway",
+    "Name": "clinica-integrada-gateway-1",
     "Ports": "127.0.0.1:8080->8080/tcp",
     "Publishers": [
       {
@@ -71,36 +86,38 @@
         "PublishedPort": 8080,
         "Protocol": "tcp"
       }
-    ]
+    ],
+    "Service": "gateway",
+    "State": "running"
   },
   {
-    "Service": "paciente",
-    "Name": "clinica-integrada-paciente-1",
+    "ExitCode": 0,
+    "Health": "healthy",
     "Image": "clinica-integrada-paciente",
-    "State": "running",
-    "Health": "healthy",
-    "ExitCode": 0,
+    "Name": "clinica-integrada-paciente-1",
     "Ports": "",
-    "Publishers": []
+    "Publishers": [],
+    "Service": "paciente",
+    "State": "running"
   },
   {
-    "Service": "relatorio",
-    "Name": "clinica-integrada-relatorio-1",
+    "ExitCode": 0,
+    "Health": "healthy",
     "Image": "clinica-integrada-relatorio",
-    "State": "running",
-    "Health": "healthy",
-    "ExitCode": 0,
+    "Name": "clinica-integrada-relatorio-1",
     "Ports": "",
-    "Publishers": []
+    "Publishers": [],
+    "Service": "relatorio",
+    "State": "running"
   },
   {
-    "Service": "usuario",
-    "Name": "clinica-integrada-usuario-1",
-    "Image": "clinica-integrada-usuario",
-    "State": "running",
-    "Health": "healthy",
     "ExitCode": 0,
+    "Health": "healthy",
+    "Image": "clinica-integrada-usuario",
+    "Name": "clinica-integrada-usuario-1",
     "Ports": "",
-    "Publishers": []
+    "Publishers": [],
+    "Service": "usuario",
+    "State": "running"
   }
 ]

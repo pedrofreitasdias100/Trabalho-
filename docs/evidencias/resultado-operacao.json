@@ -54,7 +54,19 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "Nove contêineres saudáveis ao terminar os testes",
+      "teste": "Saldo permanece correto após reiniciar o PostgreSQL",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Sete serviços conectados ao mesmo banco PostgreSQL",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Dados dos serviços persistidos no modelo relacional único",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Dez contêineres saudáveis ao terminar os testes",
       "resultado": "PASSOU"
     }
   ],
@@ -164,11 +176,19 @@
       "resultado": "PASSOU"
     },
     {
-      "teste": "POST /api/medicamentos/2/entrada: esperado (200,), recebido 200",
+      "teste": "POST /api/medicamentos/5/entrada: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     },
     {
-      "teste": "POST /api/medicamentos/2/entrada: esperado (200,), recebido 200",
+      "teste": "POST /api/medicamentos/5/entrada: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Serviço informa indisponibilidade do PostgreSQL compartilhado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/medicamentos/5: esperado (200,), recebido 200",
       "resultado": "PASSOU"
     }
   ]

@@ -1,23 +1,30 @@
 {
   "status": "PASSOU",
-  "verificado_em": "2026-11-30T22:18:27.777732-03:00",
-  "modulos": 9,
-  "containers_saudaveis": 9,
+  "verificado_em": "2026-12-01T16:07:12.610616-03:00",
+  "modulos_java": 9,
+  "containers_saudaveis": 10,
   "java": 21,
   "spring_boot": "3.3.4",
   "spring_cloud": "2023.0.3",
   "gradle": "8.14.2",
-  "testes_codigo": {
-    "total": 26,
-    "falhas": 0,
-    "ambiente": "build Linux das imagens Docker"
+  "banco": {
+    "versao": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "banco": "clinica_db",
+    "tabelas": 28
   },
-  "verificacoes_gateway": 92,
-  "verificacoes_operacionais": 14,
-  "requisicoes_de_apoio_operacao": 28,
+  "servicos_no_mesmo_banco": 7,
+  "testes_codigo": {
+    "total": 33,
+    "falhas": 0,
+    "ambiente": "JDK 21 e build Linux das imagens Docker"
+  },
+  "verificacoes_gateway": 94,
+  "verificacoes_operacionais": 17,
+  "requisicoes_de_apoio_operacao": 30,
   "compose_config": "PASSOU",
   "persistencia_apos_recriar_containers": "PASSOU",
   "indisponibilidade_farmacia": "PASSOU",
   "falha_e_recuperacao_auditoria": "PASSOU",
+  "falha_e_recuperacao_postgresql": "PASSOU",
   "politica_auditoria": "Operação já confirmada não é desfeita; falha é sinalizada no cabeçalho e log. Não há fila de reenvio."
 }
