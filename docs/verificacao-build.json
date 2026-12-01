@@ -1,0 +1,23 @@
+{
+  "status": "PASSOU",
+  "verificado_em": "2026-11-30T22:18:27.777732-03:00",
+  "modulos": 9,
+  "containers_saudaveis": 9,
+  "java": 21,
+  "spring_boot": "3.3.4",
+  "spring_cloud": "2023.0.3",
+  "gradle": "8.14.2",
+  "testes_codigo": {
+    "total": 26,
+    "falhas": 0,
+    "ambiente": "build Linux das imagens Docker"
+  },
+  "verificacoes_gateway": 92,
+  "verificacoes_operacionais": 14,
+  "requisicoes_de_apoio_operacao": 28,
+  "compose_config": "PASSOU",
+  "persistencia_apos_recriar_containers": "PASSOU",
+  "indisponibilidade_farmacia": "PASSOU",
+  "falha_e_recuperacao_auditoria": "PASSOU",
+  "politica_auditoria": "Operação já confirmada não é desfeita; falha é sinalizada no cabeçalho e log. Não há fila de reenvio."
+}

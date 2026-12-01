@@ -1,0 +1,175 @@
+{
+  "sucesso": true,
+  "verificacoes": [
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/pacientes",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/prontuarios",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/agendamentos",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/atendimentos",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/medicamentos",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/colaboradores",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/relatorios",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva os IDs de /api/usuario/clinica/1",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recriar contêineres preserva todas as auditorias e não duplica bootstrap",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Falha de consulta não persiste relatório falso",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Falha de Auditoria preserva a movimentação confirmada",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Gateway sinaliza falha de Auditoria no cabeçalho",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Auditoria volta a registrar após recuperar o serviço",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Nove contêineres saudáveis ao terminar os testes",
+      "resultado": "PASSOU"
+    }
+  ],
+  "requisicoes": [
+    {
+      "teste": "Login de usuário ativo",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login emite JWT",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/pacientes: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/prontuarios: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/agendamentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/atendimentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/medicamentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/colaboradores: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/relatorios: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/usuario/clinica/1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/auditorias?size=1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login de usuário ativo",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login emite JWT",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/pacientes: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/prontuarios: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/agendamentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/atendimentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/medicamentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/colaboradores: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/relatorios: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/usuario/clinica/1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/auditorias?size=1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/relatorios: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Relatório informa indisponibilidade da Farmácia",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/relatorios: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/medicamentos: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/medicamentos/2/entrada: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/medicamentos/2/entrada: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    }
+  ]
+}

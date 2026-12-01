@@ -1,0 +1,375 @@
+{
+  "inicio": "2026-12-01T01:11:43.411102+00:00",
+  "gateway": "http://localhost:8080",
+  "sucesso": true,
+  "verificacoes": [
+    {
+      "teste": "Sete serviços de negócio registrados como UP no Eureka",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Gateway saudável",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/pacientes exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/prontuarios exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/agendamentos exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/atendimentos exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/medicamentos exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/colaboradores exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/relatorios exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/auditorias exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/usuario/1 exige autenticação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login inválido retorna 401",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login de usuário ativo",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login emite JWT",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/usuario/perfis: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Três perfis inicializados no banco vazio",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/usuario: esperado (200, 201), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Resposta de usuário não expõe hash de senha",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Criação de usuário auditada automaticamente",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login de usuário ativo",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login emite JWT",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/usuario: esperado (200, 201), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Resposta de usuário não expõe hash de senha",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Criação de usuário auditada automaticamente",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login de usuário ativo",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Login emite JWT",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recepção não administra usuários",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "JWT adulterado rejeitado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/pacientes rejeita JWT expirado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/agendamentos rejeita JWT expirado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/medicamentos rejeita JWT expirado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/auditorias rejeita JWT expirado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/relatorios rejeita JWT expirado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "/api/colaboradores rejeita JWT expirado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Emissor JWT incorreto rejeitado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/colaboradores: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Vínculo duplicado de colaborador retorna 409",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recepção não cadastra colaboradores",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/pacientes: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/prontuarios?pacienteId=1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Paciente cria prontuário automaticamente",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Agendamento rejeita paciente inexistente consultando o serviço real",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/agendamentos: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/agendamentos/1/recepcao: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recepção usa prontuário retornado pelo serviço de pacientes",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recepção duplicada bloqueada",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "PUT /api/atendimentos/1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recepção não encerra atendimento clínico",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "PATCH /api/atendimentos/1/encerrar: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Médico encerra atendimento",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/agendamentos/1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Encerramento finaliza agendamento vinculado",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/medicamentos: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/medicamentos/1/entrada: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Entrada aumenta estoque",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/medicamentos/1/saida: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Saída reduz estoque",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Saída de estoque gera auditoria sem chamada manual",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Estoque insuficiente retorna 409",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Movimentação inválida retorna 400",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Recepção não altera estoque",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/medicamentos/estoque-baixo: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Medicamento aparece no estoque baixo",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/pacientes: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/relatorios/pacientes: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Relatório de pacientes consulta e conta dados reais pelo Eureka",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/atendimentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/relatorios/atendimentos: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Relatório de atendimentos consulta e conta dados reais pelo Eureka",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/medicamentos: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/relatorios/medicamentos: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Relatório de medicamentos consulta e conta dados reais pelo Eureka",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/colaboradores: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "POST /api/relatorios/colaboradores: esperado (201,), recebido 201",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Relatório de colaboradores consulta e conta dados reais pelo Eureka",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Tipo de relatório inválido retorna 400",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Período não suportado no relatório retorna 400",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Intervalo invertido retorna 400",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Somente administrador consulta relatórios",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/auditorias?servico=farmacia&entidade=medicamentos&size=200: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Auditoria identifica usuário e perfil do JWT original",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Auditorias são restritas ao administrador",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Registro de auditoria é imutável",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "PATCH /api/colaboradores/1/status?ativo=false: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Colaborador inativo não recebe agendamento",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "PATCH /api/pacientes/1/inativar: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "GET /api/prontuarios?pacienteId=1: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Inativação de paciente inativa prontuário",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "PATCH /api/medicamentos/1/inativar: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Medicamento inativo bloqueia movimentação",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "PATCH /api/usuario/2/status: esperado (200,), recebido 200",
+      "resultado": "PASSOU"
+    },
+    {
+      "teste": "Usuário inativo não faz login",
+      "resultado": "PASSOU"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "Service": "atendimento",
+    "Name": "clinica-integrada-atendimento-1",
+    "Image": "clinica-integrada-atendimento",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "",
+    "Publishers": []
+  },
+  {
+    "Service": "auditoria",
+    "Name": "clinica-integrada-auditoria-1",
+    "Image": "clinica-integrada-auditoria",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "",
+    "Publishers": []
+  },
+  {
+    "Service": "colaboradores",
+    "Name": "clinica-integrada-colaboradores-1",
+    "Image": "clinica-integrada-colaboradores",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "",
+    "Publishers": []
+  },
+  {
+    "Service": "eureka",
+    "Name": "clinica-integrada-eureka-1",
+    "Image": "clinica-integrada-eureka",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "127.0.0.1:8761->8761/tcp",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 8761,
+        "PublishedPort": 8761,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "farmacia",
+    "Name": "clinica-integrada-farmacia-1",
+    "Image": "clinica-integrada-farmacia",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "",
+    "Publishers": []
+  },
+  {
+    "Service": "gateway",
+    "Name": "clinica-integrada-gateway-1",
+    "Image": "clinica-integrada-gateway",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "127.0.0.1:8080->8080/tcp",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 8080,
+        "PublishedPort": 8080,
+        "Protocol": "tcp"
+      }
+    ]
+  },
+  {
+    "Service": "paciente",
+    "Name": "clinica-integrada-paciente-1",
+    "Image": "clinica-integrada-paciente",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "",
+    "Publishers": []
+  },
+  {
+    "Service": "relatorio",
+    "Name": "clinica-integrada-relatorio-1",
+    "Image": "clinica-integrada-relatorio",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "",
+    "Publishers": []
+  },
+  {
+    "Service": "usuario",
+    "Name": "clinica-integrada-usuario-1",
+    "Image": "clinica-integrada-usuario",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Ports": "",
+    "Publishers": []
+  }
+]
